@@ -1,0 +1,85 @@
+<!DOCTYPE HTML>
+<HTML>
+    <HEAD> <META CHARSET = "UTF-8">
+    <TITLE>Calculadora Nicolas</TITLE>
+    <!-- TITLE: DEFININDO, TITULO DA PÁGINA -->
+     <SCRIPT SRC="ROT_MOD1-NC3.JS"></SCRIPT>
+     <!-- Aqui estou importando, a biblioteca para pegar as informações -->
+
+     <SCRIPT type="text/javascript">
+        // SCRIPT: Definindo, ao computador que o texto desse código é em javascript
+        const executar = () => {
+        //  Const : criando, variavel, em que o valor é fixo
+            const a = eval(document.getElementById("v1").value);
+            // document.getElementById(v1): buscando, o id do elemento que esta neste documento
+            // Eval: esta transformando, o dado v1 em um dado numerico, está 
+            // definindo o tipo de dado para numerico
+            const b = eval(document.GetElementById("v2").value);
+            // Buscando, id do elemento que está no documento e definindo
+            // o seu dado
+
+            let oper = eval(document.GetElementById("oper").SelectIndex);
+             // Oberserve que o id oper está logo a baixo junto com um select,
+            // ou seja, no javascript ele vai ser um selectIndex, pois ele tem
+            // um indice de elemento selecionado, que começa com zero
+            // parecido com um vetor {0}, {1}, {2}, {3}, {4}, ou seja, se o
+            //  usuario escolheu a opção 1 ele vai tá na opção 0
+
+            let resultado = (oper==0)?somar(a,b):(oper==1)?subtrair(a,b):(oper==2)?multiplicar(a,b):
+            (oper==3)?dividir(a,b):exponencial(a,b);
+
+            // Aqui usamos o operador de desição, ou seja, se o indice é zero
+            //  vai somar, se for 1 ele vai subtrair até o indice 4 e a opção 5
+           
+
+            document.GetElementById("resp").innerHtml='O resultado da operação é'
+// indicando, id da div
+        }
+     </SCRIPT>
+    </HEAD>
+    <BODY>
+        <FORM>
+            <!-- Criando, um formulario -->
+            <LABEL><STRONG>Valor A</STRONG></LABEL>
+            <!-- LABEL: Cria um rótulo, ou descrição no formulario  -->
+            <INPUT TYPE="Number"id="v1"/>
+            <!-- INPUT TYPE="Number"Id="V1"/>: Definindo o tipo de dado, que é numero e tem o id chamado
+            v1. -->
+            <BR>
+                <!-- BR: Pula uma linha -->
+                 <LABEL><STRONG>Valor B</STRONG></LABEL>
+                 <!-- LABEL: Descrição, Valor B -->
+                  <INPUT TYPE="Number"id="v2"/>
+                  <!-- INPUT TYPE: Definindo, o tipo de dado numero e com o id v2 -->
+                   <BR>
+                    <!-- Pulando, linha -->
+                   <LABEL><STRONG>Operação</STRONG></LABEL>
+                   <!-- LABEL: Descrição, operação -->
+                    <SELECT ID="Oper">
+                        <!-- SELECT ID="Opder": Definindo, um menu bem parecido com um switch(menu inter-
+                        ativo). Um menu dinamico feito para definir opções e com o id "oper". 
+                           Alem do menu definimos um botão com opções, ou seja, um botão com escolhas
+                            -->
+                        <OPTION>ADIÇÃO</OPTION>
+                        <!-- OPTION: Opção 1 : Adição. -->
+                         <OPTION>SUBTRAÇÃO</OPTION>
+                         <!-- OPTION: Opção 2 : Subtração  -->
+                          <OPTION>MULTIPLICAÇÃO</OPTION>
+                          <!-- OPTION: Opção 3 : Multiplicação -->
+                           <OPTION>DIVISÃO</OPTION>
+                           <!-- OPTION: Opcão 4 : Divisão -->
+                            <OPTION>POTENCIAÇÃO</OPTION>
+                            <!-- OPTION : Opçaõ 5 : Potenciação -->
+                    </SELECT>
+
+                    <a href="#"onclick="executar()">Executar</a>
+                    <!-- a href: LINK QUE VAI PARA PRÓPRIA PÁGINA, ou seja, um link que ao clicar
+                     chama o método executar-->
+
+        </FORM>
+
+        <DIV ID="RESP"> O resultado apareci aqui.</DIV>
+        <!-- DIV: Altera o estilo em partes da nossa página, ou seja, utilizada para aplicar css,
+        javascript e agrupar blocos de código-->
+    </BODY>
+</HTML>
